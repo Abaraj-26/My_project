@@ -9,17 +9,17 @@ struct Node{
 struct Node *temp1,*temp2;
 struct Node *start = NULL;
 
+
 void Create();
 void Display();
-
-
+void Insert_At_Any();
 
 
 
 int main(){
     int ch;
     do{
-        printf("Enter Your Choice:\n 1.Create\n 2.Display\n 3.Exit\n");
+        printf("Enter Your Choice:\n 1.Create\n 2.Display\n 3.Insert After the given Value \n 4.Exit\n");
         scanf("%d",&ch);
 
         switch(ch){
@@ -27,7 +27,9 @@ int main(){
                 break;
             case 2 : Display();
                 break;
-            case 3: exit(0);
+            case 3 : Insert_At_Any();
+                break;
+            case 4: exit(0);
                 break;
             default : printf("Invalid Input!\n");
         }
@@ -73,3 +75,37 @@ void Display(){
 }
 
 
+void Insert_At_Any(){
+
+    int key,value;
+    printf("Enter the value after which you want to insert :");
+    scanf("%d",&key);
+
+    temp1=start;
+
+    while(temp1!=NULL && temp1->info!=key){
+        temp1=temp1->link;
+
+    }
+    
+    if (temp1==NULL){
+        printf("Sorry your Value is not found");
+
+    }
+    
+    printf("Enter the vallue you want to insert");
+    scanf("%d",&value);
+
+    struct Node *new=(struct Node *)malloc(sizeof(struct Node));
+
+    if(new==NULL){
+        printf("OVerflow\n");
+        exit(1);
+    }
+    new->info=value;
+    new->link=temp1->link;
+    temp1->link=new;
+
+
+    
+}
